@@ -26,7 +26,42 @@ curl -fsSL https://raw.githubusercontent.com/daniel-chung/nix-config-base/main/s
 3. Writes `flake.nix`, `home.nix` and `system.nix` there, then locks and commits them.
 4. Applies the configuration.
 
-Run `bash scripts/setup.sh --help` to see flags for answering without prompts, and `--files-only` to create the repo without changing the system.
+When it finishes, open a new terminal. From then on, run `rebuild` to apply changes.
+
+### Pass answers as flags
+
+To skip the prompts, put flags after `bash -s --`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/daniel-chung/nix-config-base/main/scripts/setup.sh \
+  | bash -s -- --user yourusername --name work --git-name "Your Name" --git-email you@work.com
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--user` | macOS username (default: the current user) |
+| `--name` | Configuration name, used as `#name` with `darwin-rebuild` (default `work`) |
+| `--git-name`, `--git-email` | Git identity for this machine |
+| `--dir` | Where to create the repo (default `~/.config/nix-config`) |
+| `--files-only` | Create the repo and check that it builds, without changing the system |
+
+### If the folder already exists
+
+The script won't write into a folder that has files in it. Move the old one aside, or choose another folder with `--dir`:
+
+```bash
+mv ~/.config/nix-config ~/.config/nix-config-old
+```
+
+### Run it from a local copy
+
+To try unpushed changes to this repo, run the script from your clone and point it at the local base:
+
+```bash
+BASE_URL=path:$HOME/.config/nix-config-base bash ~/.config/nix-config-base/scripts/setup.sh
+```
+
+The `curl` command always gets the version on GitHub's `main` branch, so push script or base changes before using it on another Mac.
 
 Machine configurations never use this script, because Nix only reads files that `flake.nix` refers to.
 
