@@ -1,5 +1,5 @@
 # Home Manager settings shared by every Mac (personal and work).
-# Machine-specific settings, such as git identity (name, email) and the `rebuild` alias, go in the consuming flake.
+# Machine-specific settings, such as git identity (name, email), go in the consuming flake.
 { lib, pkgs, ... }: {
   home.stateVersion = "26.05";
 
