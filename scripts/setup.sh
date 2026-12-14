@@ -174,7 +174,13 @@ say "Done."
 cat <<EOF
 
 Next:
-  1. Open a new terminal. From now on, run \`rebuild\` after editing files in $FLAKE_PATH.
-  2. Push the repo somewhere work allows, or keep it local:
+  1. Set up an SSH key for GitHub:
+       ssh-keygen -t ed25519 -C "$GIT_EMAIL"
+       ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+       pbcopy < ~/.ssh/id_ed25519.pub
+     Add the copied key at https://github.com/settings/keys (New SSH key), then check it:
+       ssh -T git@github.com
+  2. Open a new terminal. From now on, run \`rebuild\` after editing files in $FLAKE_PATH.
+  3. Push the repo somewhere work allows, or keep it local:
        cd $FLAKE_PATH && git remote add origin <url> && git push -u origin main
 EOF
